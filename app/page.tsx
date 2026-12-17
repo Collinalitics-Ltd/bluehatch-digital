@@ -30,7 +30,7 @@ export default function Home() {
             <h1>Quote a fixed fee.<br /><span>Test your margin.</span></h1>
             <p>See what two extra hours of work could cost you. Then use your sales export to compare revenue across services.</p>
             <div className="bh-actions">
-              <Link className="button accent" href={tools[1].url}>Check a quote <ArrowRight size={17} /></Link>
+              <Link className="button accent" href="/products">Open workspace <ArrowRight size={17} /></Link>
               <Link className="button" href={tools[0].url}>Explore a CSV</Link>
             </div>
             <small><ShieldCheck size={17} /> No sign-up. Your files stay on your device.</small>
@@ -54,10 +54,10 @@ export default function Home() {
       <section className="bh-story">
         <div className="shell">
           <div>
-            <h2>What would save you time?</h2>
-            <p>BlueHatch Digital is a product studio at Collinalitics Ltd. Tell us about a spreadsheet task you repeat every week.</p>
+            <h2>How did the project finish?</h2>
+            <p>Record hours and expenses, compare costs with the quote and review the margin across completed projects.</p>
           </div>
-          <Link className="button primary" href="/contact">Suggest a tool <ArrowRight size={17} /></Link>
+          <Link className="button primary" href="/products">Review projects <ArrowRight size={17} /></Link>
         </div>
       </section>
     </main>
