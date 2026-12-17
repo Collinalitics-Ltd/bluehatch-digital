@@ -1,0 +1,12 @@
+.quote section {min-width:0;overflow-wrap:anywhere}
+.quote h2 {margin:14px 0}
+.quote p {font-size:.95rem;line-height:1.6;margin:16px 0}
+.quote input[aria-invalid=true] {border-color:#af3030}
+.quote .calc-result strong {font-size:clamp(1.8rem,4vw,3.4rem);letter-spacing:-.04em}
+.quote .calc-result p {color:#d6e6f9}
+.quote dl {margin-block:24px}
+.quote dl div {display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:14px 0;border-top:1px solid #415976}
+.quote dd {margin:0;font-weight:700}
+.quote dl div:last-child {color:var(--lime)}
+.quote button {white-space:normal}
+.quote button:disabled {opacity:.65;cursor:default}

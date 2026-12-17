@@ -1,0 +1,16 @@
+.guide-intro {background:radial-gradient(ellipse at 90% 30%,#1b4679,transparent 55%),#0b1c36;color:white;padding:clamp(44px,6vw,88px) 0}
+.guide small {text-transform:uppercase;font-size:.8rem;font-weight:700;letter-spacing:.09em;color:#295685}
+.guide-intro small {color:var(--lime)}
+.guide h1 {max-width:810px;font-size:clamp(2.4rem,5vw,4.65rem);line-height:1.07;letter-spacing:-.05em;margin:22px 0}
+.guide p {font-size:1.05rem;line-height:1.7;color:#425775;margin:0}
+.guide-intro p {max-width:660px;color:#d2deef;margin-bottom:28px}
+.guide-body {padding-block:55px}
+.guide h2 {font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em}
+.guide article {display:grid;grid-template-columns:1fr 2.5fr 1fr;gap:4%;border-top:1px solid #d6e0ec;padding:36px 0;align-items:baseline}
+.guide h3 {font-size:1.5rem;letter-spacing:-.025em;margin-bottom:12px}
+.guide article a {display:flex;align-items:center;gap:8px;color:#205398;font-weight:700;justify-self:end}
+.guide article a:hover {text-decoration:underline}
+@media(max-width:850px){
+  .guide article {grid-template-columns:1fr;gap:16px}
+  .guide article a {justify-self:start}
+}
