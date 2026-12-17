@@ -1,18 +1,7 @@
-import Link from "next/link";
-import {ArrowUpRight,BarChart3,BrainCircuit,FileSpreadsheet,ShieldCheck,Workflow,CheckCircle2} from "lucide-react";
-import {PageHero} from "@/components/PageHero";
-import {Banner} from "@/components/Banner";
-export const metadata={title:"Platform"};
-const tools=[
-{icon:FileSpreadsheet,name:"Data Explorer",tag:"LIVE PREVIEW",live:true,desc:"A private, browser-based workspace for previewing CSVs, comparing metrics and exporting a useful summary.",href:"/tools/data-explorer"},
-{icon:Workflow,name:"Pricing & margin calculator",tag:"FREE TO USE",live:true,desc:"Test selling prices, understand margins and build better pricing habits.",href:"/tools/pricing-calculator"},
-{icon:BrainCircuit,name:"AI Business Analyst",tag:"IN DEVELOPMENT",live:false,desc:"Our vision: explain complex business trends in plain English with an AI-assisted review workflow.",href:"/pricing"},
-{icon:BarChart3,name:"Dashboard Builder",tag:"ON THE ROADMAP",live:false,desc:"Flexible charts and reusable views to make regular reporting more accessible.",href:"/pricing"}
-];
-export default function Platform(){return <main>
-  <PageHero eyebrow="THE PLATFORM" title={<>Tools that think about <span style={{color:"#35828a"}}>business first.</span></>} description="Purpose-built software that helps founders work with their numbers, spot useful patterns and spend less time wrestling with tools. Starting simple, growing thoughtfully."/>
-  <section className="section tinted"><div className="shell"><div className="section-head"><div><span className="eyebrow">OUR WORKSPACE</span><h2 className="h2">Meet the tools.</h2></div><p>Try what's available today and explore what we're designing for the future. We label prototypes and planned features clearly.</p></div>
-  <div className="tiles-grid">{tools.map(({icon:Icon,name,desc,tag,live,href})=><article className="tool-tile" key={name}><div className="tile-top"><span className="feature-icon" style={{margin:0}}><Icon size={23}/></span><span className={"status-label"+(live?" live":"")}>{tag}</span></div><h3>{name}</h3><p>{desc}</p>{live?<Link href={href} className="text-link">Open tool <ArrowUpRight size={16}/></Link>:<span className="muted" style={{fontSize:12,fontWeight:700}}>Not available yet</span>}</article>)}</div></div></section>
-  <section className="section"><div className="shell data-steps"><div className="data-copy"><span className="eyebrow">DESIGNED WITH INTENT</span><h2>Built around real decisions—not software complexity.</h2><p>BlueHatch is the digital product studio of Collinalitics Ltd, combining consultancy-level thinking with accessible self-service tools.</p><ul className="check-list"><li><CheckCircle2 size={17}/> Straightforward workflows for everyday users</li><li><CheckCircle2 size={17}/> Clear separation between live features and our roadmap</li><li><CheckCircle2 size={17}/> No invented AI results or misleading claims</li><li><CheckCircle2 size={17}/> A foundation for secure, useful AI capabilities later</li></ul><Link href="/about" className="text-link">Get to know BlueHatch <ArrowUpRight size={15}/></Link></div><div className="preview-board"><span className="eyebrow">EXAMPLE / DATA EXPLORER</span><h3 style={{marginTop:19}}>A clear view of everyday business data.</h3><table className="preview-table"><thead><tr><th>Category</th><th>Revenue</th><th>Share</th></tr></thead><tbody><tr><td>Consulting</td><td>£34,800</td><td className="positive">42%</td></tr><tr><td>Products</td><td>£27,400</td><td className="positive">33%</td></tr><tr><td>Services</td><td>£20,600</td><td>25%</td></tr></tbody></table><p className="fineprint" style={{margin:"19px 0 0"}}>Illustrative data only. Not connected to a real customer's systems.</p></div></div></section>
-  <Banner/>
-</main>}
+import { ProductGuide } from "@/components/ProductGuide";
+
+export const metadata = { title: "Product roadmap" };
+
+export default function Page() {
+  return <ProductGuide page="platform" />;
+}
