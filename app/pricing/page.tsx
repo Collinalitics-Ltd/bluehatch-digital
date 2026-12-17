@@ -1,12 +1,7 @@
-import Link from "next/link";
-import {Check,ArrowUpRight} from "lucide-react";
-import {PageHero} from "@/components/PageHero";
-import {Banner} from "@/components/Banner";
-export const metadata={title:"Pricing"};
-const plans=[
-{title:"Explore",price:"Free",suffix:"",desc:"Get started with useful business tools—without a subscription.",label:"AVAILABLE TODAY",list:["CSV Data Explorer in your browser","Free pricing & profit calculator","Sample data to explore","Downloadable analysis summary"],href:"/tools/data-explorer",cta:"Start exploring",active:true,featured:false},
-{title:"Professional",price:"£19",suffix:"/month proposed",desc:"A potential future plan for owners who work with data regularly.",label:"CONCEPT · NOT FOR SALE",list:["Planned AI-powered insights","Planned saved workspaces","Planned reporting templates","Planned additional export options"],href:"#",cta:"Not available yet",active:false,featured:true},
-{title:"Teams",price:"Custom",suffix:"",desc:"A longer-term vision for growing teams with more complex reporting.",label:"FUTURE CONCEPT",list:["Planned team collaboration","Planned connected data sources","Planned dashboard workflows","Planned advanced governance"],href:"#",cta:"Not available yet",active:false,featured:false}
-];
-export default function Pricing(){return <main><PageHero eyebrow="CLEAR, HONEST PRICING" title={<>Start free.<br/><span style={{color:"#3c8290"}}>Grow at your pace.</span></>} description="Try our working tools now. Paid plans are early concepts, clearly marked as unavailable while we validate the product and build the infrastructure."/>
-<section className="section tinted"><div className="shell"><div className="pricing-grid">{plans.map(p=><article key={p.title} className={"pricing-card"+(p.featured?" featured":"")}><span className={"status-label"+(p.active?" live":"")} style={{alignSelf:"flex-start"}}>{p.label}</span><h3>{p.title}</h3><div className="price">{p.price} <small>{p.suffix}</small></div><p>{p.desc}</p><ul>{p.list.map(i=><li key={i}><Check size={16}/>{i}</li>)}</ul>{p.active?<Link className="button primary wide" href={p.href}>{p.cta}<ArrowUpRight size={16}/></Link>:<span className="button outline wide" aria-disabled="true" style={{cursor:"not-allowed",color:"#8b99ab"}}>{p.cta}</span>}</article>)}</div><p className="fineprint" style={{marginTop:25}}>The paid prices and included capabilities above are proposals, not a current commercial offer. There is no paid checkout, customer account system, AI generation or active subscription in this preview.</p></div></section><Banner title="Explore first. Decide later." description="Try our free Data Explorer. See whether BlueHatch fits your workflow before making any commitment."/></main>}
+import { ProductGuide } from "@/components/ProductGuide";
+
+export const metadata = { title: "Pricing" };
+
+export default function Page() {
+  return <ProductGuide page="pricing" />;
+}
