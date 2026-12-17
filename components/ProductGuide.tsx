@@ -1,10 +1,10 @@
+import { Professional } from "./Professional";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import "./guide.css";
 
 const calculator = "/tools/pricing-calculator";
 const explorer = "/tools/data-explorer";
-const enquiry = "mailto:info@collinalitics.co.uk?subject=BlueHatch%20project%20workbook&body=I%20quote%20for%20...%0D%0AThe%20part%20I%20find%20hardest%20is%20...";
 const guides = {
   tools: {
     label: "Free tools",
@@ -15,48 +15,40 @@ const guides = {
     rows: [
       ["Before you quote", "Pricing calculator", "Enter your time, labour cost and expenses. Choose a margin, then add extra hours to see what a round of revisions could cost.", "Calculate a fee", calculator],
       ["After you invoice", "CSV Data Explorer", "Open a sales export, group invoices by service and total the revenue. Download a summary. To compare profit, you’ll also need the cost of each job.", "Explore a CSV", explorer],
+      ["Project workspace","BlueHatch Professional","Track project costs, generate quotes and download the Excel workbook from Resources.","Open workspace","/products"],
       ["Worked example", "Try the sales sample", "Use the sample in Data Explorer. Group by Category and sum Revenue. Consulting accounts for £95,300 over six months. How does that compare with Services?", "Download sample CSV", "/sample-sales.csv"],
     ],
   },
   platform: {
-    label: "Product roadmap",
+    label: "BlueHatch Professional",
     title: "From the first quote to the final hour",
-    intro: "We’re building for freelancers and small agencies that agree a fee in advance. The question guiding development is how to spot the work that erodes a margin.",
-    action: "Test a quote", href: calculator,
-    heading: "Where development stands",
+    intro: "Follow a fixed-fee project through estimating, delivery and review. Start with the example jobs or create your own private session.",
+    action: "Open workspace", href: "/products",
+    heading: "How to use the workspace",
     rows: [
-      ["Available now", "Check a fixed fee", "Estimate a selling price, test the effect of extra hours and export the calculation. Review sales separately with Data Explorer.", "View both tools", "/tools"],
-      ["Under consideration", "Compare estimates with actual hours", "We’re exploring a downloadable workbook for completed jobs. It would show which projects took longer than quoted and how that changed the margin.", "Review the idea", "/products"],
-      ["Research question", "What happens when the brief changes?", "Tell us how you record extra requests or revisions. Please leave out client names, files and confidential figures.", "Share your experience", enquiry],
+      ["01 / Prepare", "Set a fee", "Enter labour, materials and overheads. Check the suggested fee and save a client quotation. Print or save the client copy as a PDF.", "Open quotations", "/products"],
+      ["02 / Deliver", "Log the actual work", "Record hours, expenses and overheads under Time & costs. Compare the cost to date with your estimate before agreeing to extra revisions.", "Open workspace", "/products"],
+      ["03 / Review", "Check the final margin", "Mark delivered projects complete. Filter the dashboard by client or quote month. Download a backup before leaving or use the Excel template in Resources.", "View dashboard", "/products"],
     ],
   },
-  products: {
-    label: "Planned products",
-    title: "A project review workbook",
-    intro: "A proposed spreadsheet for small teams that quote fixed fees. It’s an early concept. There’s no release date, price or pre-order.",
-    action: "Give feedback by email", href: enquiry,
-    heading: "How it could work",
-    rows: [
-      ["01 / Estimate", "Record the agreed scope", "Imagine a design studio quotes £600 for a project. It allows 12 hours at an internal cost of £30 an hour, plus £60 in other costs. Estimated profit is £180, a 30% margin.", "Try the calculator", calculator],
-      ["02 / Delivery", "Compare the time spent", "Two extra hours of revisions add £60 in labour. At the same £600 fee, profit falls to £120 and the margin falls to 20%.", "Check another scenario", calculator],
-      ["03 / Next quote", "Decide what to change", "The studio could include a revision limit or allow 14 hours in the next estimate. At £480 cost, a fee of £685.72 would cover a 30% target margin.", "Tell us what you’d track", enquiry],
-    ],
-  },
+  products: null,
   pricing: {
     label: "Pricing",
-    title: "£0 to use both tools",
-    intro: "Use the pricing calculator and CSV Data Explorer without a card, account or subscription. No trial period applies during this preview.",
+    title: "Free during preview",
+    intro: "Use the pricing calculator and CSV Data Explorer without a card, account or subscription. Professional is also open for evaluation. Save a backup before leaving.",
     action: "Open the free tools", href: "/tools",
     heading: "What’s included",
     rows: [
       ["Free", "Project pricing", "Estimate a fee in pounds, compare profit before and after extra hours, and download the results. Keep the file if you need the figures later.", "Calculate a fee", calculator],
       ["Free", "Sales analysis", "Explore a CSV of up to 5 MB and 50 columns. The tool analyses the first 10,000 data rows. Download the summary before leaving the page.", "Open Data Explorer", explorer],
+      ["Preview", "BlueHatch Professional", "Build quotes, track work, review completed projects and download the Excel workbook. This browser edition has no cloud synchronisation or recurring charges.", "Open workspace", "/products"],
       ["Separate enquiry", "Bespoke reporting", "For a dashboard tailored to your reporting process, contact Collinalitics Ltd to discuss scope and fees. No paid BlueHatch plan is available.", "Discuss reporting", "/contact"],
     ],
   },
 };
 
 export function ProductGuide({ page }: { page: keyof typeof guides }) {
+  if (page === "products") return <Professional />;
   const guide = guides[page];
   return (
     <main className="guide">
