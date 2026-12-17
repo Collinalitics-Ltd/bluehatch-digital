@@ -7,7 +7,7 @@ const tools = [
   {
     icon: FileSpreadsheet,
     title: "CSV Data Explorer",
-    question: "Which products bring in the most revenue?",
+    question: "Which services bring in the most revenue?",
     copy: "Open a CSV, group sales by product or service and compare totals. Export a summary for your next meeting.",
     url: "/tools/data-explorer",
   },
@@ -26,12 +26,12 @@ export default function Home() {
       <section className="bh-hero">
         <div className="shell bh-grid">
           <div>
-            <div className="bh-label">Free tools for small businesses</div>
-            <h1>Understand sales.<br /><span>Price with confidence.</span></h1>
-            <p>Find out what sells and how much to charge. Explore your sales figures or work out a profitable price in your browser.</p>
+            <div className="bh-label">For freelancers and small agencies</div>
+            <h1>Quote a fixed fee.<br /><span>Test your margin.</span></h1>
+            <p>See what two extra hours of work could cost you. Then use your sales export to compare revenue across services.</p>
             <div className="bh-actions">
-              <Link className="button accent" href={tools[0].url}>Explore a CSV <ArrowRight size={17} /></Link>
-              <Link className="button" href={tools[1].url}>Calculate a price</Link>
+              <Link className="button accent" href={tools[1].url}>Check a quote <ArrowRight size={17} /></Link>
+              <Link className="button" href={tools[0].url}>Explore a CSV</Link>
             </div>
             <small><ShieldCheck size={17} /> No sign-up. Your files stay on your device.</small>
           </div>
